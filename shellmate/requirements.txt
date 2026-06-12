@@ -1,0 +1,6 @@
+rich>=13.7.0
+requests>=2.31.0
+pyfiglet>=1.0.2
+speechrecognition>=3.10.0
+pyperclip>=1.8.2
+python-dotenv>=1.0.0

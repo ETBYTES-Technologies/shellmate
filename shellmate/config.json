@@ -1,0 +1,25 @@
+{
+  "active_provider": "groq",
+  "providers": {
+    "groq": {
+      "api_key": "",
+      "model": "llama3-70b-8192"
+    },
+    "gemini": {
+      "api_key": "",
+      "model": "gemini-1.5-flash"
+    },
+    "deepseek": {
+      "api_key": "",
+      "model": "deepseek-chat"
+    }
+  },
+  "voice": {
+    "input_enabled": true,
+    "output_enabled": true,
+    "speed": 1.0,
+    "pitch": 1.0
+  },
+  "custom_prompt": "",
+  "theme": "neon_dark"
+}
