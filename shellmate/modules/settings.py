@@ -743,3 +743,45 @@ def show_config() -> None:
         console.print(f"\n[bold]Custom Prompt:[/bold] [dim]Not set (using default)[/dim]")
 
     Prompt.ask("\nPress Enter to continue")
+
+
+def settings_menu() -> None:
+    """Display the main settings menu."""
+    while True:
+        config = load_config()
+        active = config.get("active_provider", "groq")
+
+        console.clear()
+        console.print(Panel(
+            "[bold]Settings[/bold]",
+            border_style="cyan"
+        ))
+
+        console.print("\n[bold]Options:[/bold]")
+        console.print(f"  1. Groq Settings [dim]{'(Active)' if active == 'groq' else ''}[/dim]")
+        console.print(f"  2. Gemini Settings [dim]{'(Active)' if active == 'gemini' else ''}[/dim]")
+        console.print(f"  3. DeepSeek Settings [dim]{'(Active)' if active == 'deepseek' else ''}[/dim]")
+        console.print("  4. Voice Settings")
+        console.print("  5. Custom AI Prompt")
+        console.print("  6. UI Theme")
+        console.print("  7. View Current Config")
+        console.print("  8. Back to Main Menu\n")
+
+        choice = Prompt.ask("Select option", default="8")
+
+        if choice == "1":
+            provider_settings_menu("groq")
+        elif choice == "2":
+            provider_settings_menu("gemini")
+        elif choice == "3":
+            provider_settings_menu("deepseek")
+        elif choice == "4":
+            voice_settings_menu()
+        elif choice == "5":
+            custom_prompt_menu()
+        elif choice == "6":
+            theme_menu()
+        elif choice == "7":
+            show_config()
+        elif choice == "8":
+            break
